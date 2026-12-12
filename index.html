@@ -31,11 +31,13 @@ img,svg{max-width:100%}
 /* top banner */
 #bar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-weight:600}
 #bar b{color:#f0a25a}
+#bar .when{font-size:clamp(18px,2.2vw,23px);font-weight:800}
+#bar .when a{color:#fff}
 #bar nav{display:flex;gap:4px 16px;flex-wrap:wrap}
 #bar nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
 #bar nav a:hover{text-decoration:underline}
 #bar .url{background:#fff;color:var(--navy);border-radius:999px;padding:4px 12px;font-size:15px}
-@media(max-width:760px){#bar nav{display:none}}
+@media(max-width:1380px){#bar nav{display:none}}
 
 /* hero */
 #hero{background:var(--rust);color:#fff;padding-bottom:0}
@@ -43,7 +45,9 @@ img,svg{max-width:100%}
 #hero h1 span{color:var(--navy)}
 #hero p{font-size:20px;color:#fff}
 #hero .lede{padding-bottom:clamp(28px,4vw,56px)}
-#hero .date{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:20px;padding:10px 18px;border-radius:8px;margin-top:6px}
+#hero .date{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.1;padding:16px 24px;border-radius:12px;margin-top:6px}
+#hero .date span{color:#f0a25a;display:block}
+#hero .date small{display:block;font-size:19px;font-weight:600;margin-top:6px;color:#e6e1d8}
 #hero svg{display:block;width:100%;height:auto}
 @media(max-width:820px){#hero .in{grid-template-columns:minmax(0,1fr)}}
 
@@ -147,7 +151,7 @@ footer p{max-width:none}
 <body>
 
 <div id="bar">
-  <div>Vote <b>Tuesday, March 9</b> · Special election</div>
+  <div class="when">Vote <b style="white-space:nowrap">Tuesday, March 9</b> · <a href="#vote" style="white-space:nowrap">by mail or in person</a></div>
   <nav aria-label="Sections">
     <a href="#who">Find your info</a><a href="#gone">What we've lost</a><a href="#kids">Our kids</a><a href="#faq">Questions</a><a href="#vote">How to vote</a>
   </nav>
@@ -159,7 +163,7 @@ footer p{max-width:none}
     <div class="lede">
       <h1>Keep our schools strong. <span>Keep our town strong.</span></h1>
       <p>Collingswood has already cut more than 65 positions and a school. This vote protects the teachers, class sizes and programs our kids have now.</p>
-      <div class="date">Vote yes · Tuesday, March 9</div>
+      <a class="date" href="#vote"><span>Vote yes</span><b style="white-space:nowrap">Tuesday, March 9</b><small>By mail or in person</small></a>
     </div>
     <svg viewBox="0 0 640 420" role="img" aria-label="Kids playing soccer, running and playing trumpet outside a brick school at dusk">
       <defs>
@@ -320,14 +324,15 @@ footer p{max-width:none}
     <div>
       <div class="k">Tuesday, March 9</div>
       <h2 style="margin-top:12px">We were 217 votes short. It starts with you.</h2>
+      <p style="font-size:20px;font-weight:700">Vote by mail or in person. Both count the same.</p>
       <p>New Jersey requires you to be registered 21 days before an election. Check your status now.</p>
       <p>Every number on this site comes from the <a href="https://www.collsk12.org/page/operational-referendum-nov-3-2026/" style="color:#f0a25a">district's referendum information center</a>. <span class="todo">Update link to the March page</span></p>
     </div>
     <div class="ways">
       <a href="https://voter.svrs.nj.gov/registration-check">Am I registered?<span>Check your registration and address</span></a>
       <a href="https://voter.svrs.nj.gov/register">Register to vote<span>Online in a few minutes</span></a>
-      <a href="https://www.nj.gov/state/elections/vote.shtml">Vote by mail or early<span>NJ Division of Elections</span></a>
-      <a href="#" aria-disabled="true">Find your polling place<span class="todo">Add Camden County link</span></a>
+      <a href="https://www.nj.gov/state/elections/vote.shtml">Vote by mail<span>Request a mail-in ballot from the NJ Division of Elections</span></a>
+      <a href="#" aria-disabled="true">Vote in person<span>Find your polling place: </span><span class="todo">Add Camden County link</span></a>
     </div>
   </div>
 </section>
