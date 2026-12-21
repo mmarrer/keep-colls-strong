@@ -110,7 +110,8 @@ img,svg{max-width:100%}
 .out .m span{display:block;font-size:clamp(56px,7vw,84px);font-weight:900;line-height:1}
 .out .y{font-size:22px;font-weight:800;margin:8px 0 12px}
 #ask .out p{font-size:14px;color:var(--navy);margin:0}
-#ask .out a{color:var(--navy);font-weight:800}
+#ask .out a.official{display:block;margin-top:16px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:17px;line-height:1.3;padding:14px 16px;border-radius:10px;text-align:center}
+#ask .out a.official:hover,#ask .out a.official:focus-visible{background:#33405e;outline:3px solid var(--navy);outline-offset:2px}
 #ask a{color:#f0a25a}
 
 /* steps */
@@ -312,7 +313,7 @@ footer p{max-width:none}
     <div><div class="k">Mar 9</div><p>Tuesday special election. A small turnout means every vote counts. November fell 217 votes short.</p></div>
     <div class="calc" id="calc">
       <div>
-        <h3>Estimate your cost</h3>
+        <h3>Quick estimate</h3>
         <label for="avn">Your home's assessed value</label>
         <div class="avrow"><span>$</span><input id="avn" type="text" inputmode="numeric" autocomplete="off" value="448,100"></div>
         <input id="avr" type="range" min="50000" max="1200000" step="5000" value="448100" aria-label="Assessed value slider">
@@ -322,7 +323,8 @@ footer p{max-width:none}
       <div class="out" aria-live="polite">
         <div class="m"><span id="om">$71</span> a month</div>
         <div class="y"><span id="oy">$850</span> a year</div>
-        <p>Added school taxes if the referendum passes. Estimate based on the district's figure of about $16 a month per $100,000 of assessed value. For the official calculator, go to <a href="https://www.collsk12.org">collsk12.org</a>.</p>
+        <p>Added school taxes if the referendum passes, based on the district's figure of about $16 a month per $100,000 of assessed value.</p>
+        <a class="official" href="https://www.collsk12.org">Get your exact number with the district's official calculator →</a>
       </div>
     </div>
   </div>
