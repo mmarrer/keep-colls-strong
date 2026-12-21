@@ -92,11 +92,25 @@ img,svg{max-width:100%}
 .cuts b{display:block;font-size:24px;font-weight:900;line-height:1.1;color:var(--rustd);margin-bottom:4px}
 @media(max-width:900px){.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.cuts{grid-template-columns:minmax(0,1fr)}}
-.homes{grid-column:1/-1;display:grid;gap:10px;margin-top:6px}
-.homes .row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center}
-.homes .bar{min-width:max-content;max-width:100%;background:#f0a25a;color:var(--navy);font-weight:800;border-radius:6px;padding:8px 12px;white-space:nowrap}
-.homes .lab{color:#e6e1d8;font-weight:600}
-#ask .src{grid-column:1/-1;margin:0;font-size:15px}
+.calc{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;background:#262f45;border-radius:16px;padding:clamp(20px,3vw,32px);margin-top:8px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc h3{margin:0 0 14px;font-size:26px}
+.calc label{display:block;font-weight:700;margin-bottom:6px}
+.avrow{display:flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:0 14px;max-width:280px}
+.avrow span{color:var(--navy);font-weight:800;font-size:22px}
+#avn{border:0;outline:0;font:800 24px Figtree,Verdana,sans-serif;color:var(--navy);width:100%;padding:10px 0;background:transparent}
+.avrow:focus-within{outline:3px solid #f0a25a;outline-offset:2px}
+#avr{width:100%;margin:18px 0 10px;accent-color:#f0a25a;height:32px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pre button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #f0a25a;background:transparent;color:#fff;cursor:pointer}
+.pre button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.calc .src{font-size:15px;color:#c9c3b8;margin:0}
+.out{background:#f0a25a;color:var(--navy);border-radius:14px;padding:22px 24px;align-self:start}
+.out .m{font-size:clamp(22px,2.6vw,28px);font-weight:800}
+.out .m span{display:block;font-size:clamp(56px,7vw,84px);font-weight:900;line-height:1}
+.out .y{font-size:22px;font-weight:800;margin:8px 0 12px}
+#ask .out p{font-size:14px;color:var(--navy);margin:0}
+#ask .out a{color:var(--navy);font-weight:800}
 #ask a{color:#f0a25a}
 
 /* steps */
@@ -169,7 +183,7 @@ footer p{max-width:none}
 <div id="bar">
   <div class="when">Vote <b style="white-space:nowrap">Tuesday, March 9</b> · <a href="#vote" style="white-space:nowrap">by mail or in person</a></div>
   <nav aria-label="Sections">
-    <a href="#who">Find your info</a><a href="#gone">What we've lost</a><a href="#kids">Our kids</a><a href="#faq">Questions</a><a href="#vote">How to vote</a>
+    <a href="#who">Find your info</a><a href="#calc">Your cost</a><a href="#gone">What we've lost</a><a href="#kids">Our kids</a><a href="#faq">Questions</a><a href="#vote">How to vote</a>
   </nav>
   <a class="url" href="https://www.collsk12.org">Official info: collsk12.org</a>
 </div>
@@ -296,9 +310,21 @@ footer p{max-width:none}
     <div><div class="k">$3.9M</div><p>Added to the school budget every year. Nearly 15% less than November's request, after residents spoke up.</p></div>
     <div><div class="k">$16</div><p>A month for every $100,000 of your home's assessed value. We know that's real money, and for some families it's genuinely hard.</p></div>
     <div><div class="k">Mar 9</div><p>Tuesday special election. A small turnout means every vote counts. November fell 217 votes short.</p></div>
-    <h3 style="grid-column:1/-1;margin:10px 0 0">What it costs per month, by assessed value</h3>
-    <div class="homes" id="homes"></div>
-    <p class="src">Assessed value is on your tax bill; it isn't what your home would sell for. Use the district's tax calculator at <a href="https://www.collsk12.org">collsk12.org</a>.</p>
+    <div class="calc" id="calc">
+      <div>
+        <h3>Estimate your cost</h3>
+        <label for="avn">Your home's assessed value</label>
+        <div class="avrow"><span>$</span><input id="avn" type="text" inputmode="numeric" autocomplete="off" value="448,100"></div>
+        <input id="avr" type="range" min="50000" max="1200000" step="5000" value="448100" aria-label="Assessed value slider">
+        <div class="pre" id="pre"></div>
+        <p class="src">Assessed value is on your tax bill, and it's usually lower than what your home would sell for. <a href="https://tax1.co.monmouth.nj.us/cgi-bin/prc6.cgi?&ms_user=monm&passwd=&srch_type=0&adv=0&out_type=0&district=0412">Look it up in NJ assessment records</a> (pick Collingswood).</p>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="m"><span id="om">$71</span> a month</div>
+        <div class="y"><span id="oy">$850</span> a year</div>
+        <p>Added school taxes if the referendum passes. Estimate based on the district's figure of about $16 a month per $100,000 of assessed value. For the official calculator, go to <a href="https://www.collsk12.org">collsk12.org</a>.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -396,8 +422,25 @@ document.getElementById('people').innerHTML=Array(60).fill(fig).join('');
 
 const cuts=[['30–35','more positions, including teachers, aides, nurses and counselors'],['28–29','kids in some kindergarten classes (limit 25). Another school could close.'],['Fewer AP','courses, electives and flexible schedules'],['Less art','music, instrumental lessons and enrichment'],['Fewer activities','sports, clubs, PAWS-TV and theater'],['Less support','counseling and mental health services']];
 document.getElementById('cuts').innerHTML=cuts.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
-const homes=[['$250,000 home',39,470],['$448,100 (average)',71,850],['$800,000 home',126,1510]];
-document.getElementById('homes').innerHTML=homes.map(([l,m,y])=>`<div class="row"><span class="lab">${l}</span><span class="bar" style="width:${Math.max(30,m/126*100)}%">$${m}/mo · $${y.toLocaleString()}/yr</span></div>`).join('');
+const avn=document.getElementById('avn'),avr=document.getElementById('avr'),om=document.getElementById('om'),oy=document.getElementById('oy');
+const RATE=189/100000;
+const presets=[['$250,000',250000],['Average ($448,100)',448100],['$800,000',800000]];
+document.getElementById('pre').innerHTML=presets.map(([l,v])=>`<button type="button" data-v="${v}">${l}</button>`).join('');
+function calc(v,from){
+  v=Math.max(0,Math.min(5000000,Math.round(v)||0));
+  const yr=v*RATE;
+  om.textContent='$'+Math.round(yr/12).toLocaleString();
+  oy.textContent='$'+(Math.round(yr/10)*10).toLocaleString();
+  if(from!=='text')avn.value=v.toLocaleString();
+  if(from!=='range')avr.value=Math.min(1200000,Math.max(50000,v));
+  try{localStorage.setItem('colls-av',v)}catch(e){}
+}
+avr.addEventListener('input',()=>calc(+avr.value,'range'));
+avn.addEventListener('input',()=>calc(+avn.value.replace(/[^0-9]/g,''),'text'));
+avn.addEventListener('blur',()=>calc(+avn.value.replace(/[^0-9]/g,'')));
+document.getElementById('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)calc(+b.dataset.v)});
+let sav=null;try{sav=localStorage.getItem('colls-av')}catch(e){}
+calc(sav?+sav:448100);
 
 const cam='<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 5h5l2-3h6l2 3h5v14H2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>';
 const kids=[
