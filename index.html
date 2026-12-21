@@ -36,7 +36,7 @@ img,svg{max-width:100%}
 #bar nav{display:flex;gap:4px 16px;flex-wrap:wrap}
 #bar nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
 #bar nav a:hover{text-decoration:underline}
-#bar .url{background:#fff;color:var(--navy);border-radius:999px;padding:4px 12px;font-size:15px}
+#bar .url{background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;text-decoration:none}
 @media(max-width:1380px){#bar nav{display:none}}
 
 /* hero */
@@ -81,7 +81,23 @@ img,svg{max-width:100%}
 .three div{border-top:4px solid var(--ink);padding-top:14px}
 .three .n{font-size:clamp(40px,5vw,60px);font-weight:900;color:var(--rustd);line-height:1}
 @media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
-.note{background:var(--bg);border-radius:12px;padding:16px 20px;margin-top:26px;font-weight:600}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spend{display:flex;flex-wrap:wrap;gap:16px 40px;background:var(--bg);border-radius:14px;padding:18px 22px;margin-top:22px}
+.spend>div{display:flex;gap:12px;align-items:baseline;flex:1 1 280px}
+.spend .n{font-size:32px;font-weight:900;color:var(--rustd);white-space:nowrap}
+.spend p{margin:0;font-weight:600}
+.cuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.cuts div{background:var(--bg);border-radius:12px;padding:16px 18px;border-left:6px solid var(--rust)}
+.cuts b{display:block;font-size:24px;font-weight:900;line-height:1.1;color:var(--rustd);margin-bottom:4px}
+@media(max-width:900px){.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cuts{grid-template-columns:minmax(0,1fr)}}
+.homes{grid-column:1/-1;display:grid;gap:10px;margin-top:6px}
+.homes .row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center}
+.homes .bar{min-width:max-content;max-width:100%;background:#f0a25a;color:var(--navy);font-weight:800;border-radius:6px;padding:8px 12px;white-space:nowrap}
+.homes .lab{color:#e6e1d8;font-weight:600}
+#ask .src{grid-column:1/-1;margin:0;font-size:15px}
+#ask a{color:#f0a25a}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px}
@@ -155,14 +171,14 @@ footer p{max-width:none}
   <nav aria-label="Sections">
     <a href="#who">Find your info</a><a href="#gone">What we've lost</a><a href="#kids">Our kids</a><a href="#faq">Questions</a><a href="#vote">How to vote</a>
   </nav>
-  <span class="url">Short link: <span class="todo">collsvotes.org (TBD)</span></span>
+  <a class="url" href="https://www.collsk12.org">Official info: collsk12.org</a>
 </div>
 
 <header id="hero" class="band">
   <div class="in">
     <div class="lede">
       <h1>Keep our schools strong. <span>Keep our town strong.</span></h1>
-      <p>Collingswood has already cut more than 65 positions and a school. This vote protects the teachers, class sizes and programs our kids have now.</p>
+      <p>Collingswood has already cut more than 60 positions and closed a school. This vote protects the teachers, class sizes and programs our kids have now.</p>
       <a class="date" href="#vote"><span>Vote yes</span><b style="white-space:nowrap">Tuesday, March 9</b><small>By mail or in person</small></a>
     </div>
     <svg viewBox="0 0 640 420" role="img" aria-label="Kids playing soccer, running and playing trumpet outside a brick school at dusk">
@@ -235,14 +251,14 @@ footer p{max-width:none}
 <section id="gone" class="band">
   <div class="in">
     <div>
-      <h2>Over 65 positions and a school. Already gone.</h2>
-      <p>This isn't trimming waste. We've cut deep and are running on bare bones. For kids, that means <span class="todo">bigger classes, fewer programs: board to confirm specifics</span>.</p>
-      <p>That's <span class="todo">X% of our staff</span>.</p>
+      <h2>60+ positions and a school. Already gone.</h2>
+      <p>That includes 30 positions this school year. Garfield Elementary closed in June 2026, and its 113 students moved to other schools.</p>
+      <p>The middle and high school now share one campus. Middle school families now pay activity fees. Supplies, technology and programs have been cut.</p>
     </div>
     <div>
-      <div class="people" id="people" aria-label="65 figures, one for each position already cut"></div>
-      <div class="school"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 20 32 4l28 16v26H4z"/><rect x="26" y="30" width="12" height="16" fill="var(--bg)"/></svg>+ one school closed</div>
-      <p class="cap">Each figure is one position cut. Source: Collingswood Board of Education.</p>
+      <div class="people" id="people" aria-label="60 figures, one for each position already cut"></div>
+      <div class="school"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 20 32 4l28 16v26H4z"/><rect x="26" y="30" width="12" height="16" fill="var(--bg)"/></svg>+ Garfield Elementary closed</div>
+      <p class="cap">Each figure is one position cut. Source: <a href="https://www.collsk12.org">Collingswood Public Schools</a>.</p>
     </div>
   </div>
 </section>
@@ -250,11 +266,16 @@ footer p{max-width:none}
 <section id="why" class="band">
   <div class="in">
     <h2>It isn't overspending.</h2>
-    <p>Three things outside the district's control created this gap.</p>
-    <div class="three">
-      <div><div class="n">↓</div><h3>State aid was cut</h3><p>And Collingswood's local share is already below what the state formula expects.</p></div>
-      <div><div class="n">+22%</div><h3>Health insurance jumped</h3><p>About 22% in one year, on top of rising utility costs.</p></div>
-      <div><div class="n">2%</div><h3>The cap</h3><p>State law limits how much the district can raise each year, even when costs climb faster.</p></div>
+    <p>Costs are rising faster than funding, here and across New Jersey. Federal COVID money and grants that covered the gap have ended.</p>
+    <div class="three four">
+      <div><div class="n">+22%</div><h3>Health insurance</h3><p>About $1.25 million more this year. Staff costs rose 6.5%.</p></div>
+      <div><div class="n">−$501K</div><h3>State aid cut</h3><p>Down $500,828 in 2026–27.</p></div>
+      <div><div class="n">$3.6M</div><h3>Below fair share</h3><p>Local funding sits below what the state expects.</p></div>
+      <div><div class="n">2%</div><h3>The cap</h3><p>State law limits how much school taxes can grow each year.</p></div>
+    </div>
+    <div class="spend">
+      <div><div class="n">82%</div><p>of the $43.3M budget goes to teaching and student services</p></div>
+      <div><div class="n">9th lowest</div><p>cost per student of 36 Camden County districts</p></div>
     </div>
     <h3 style="margin-top:44px">Why "we'll get through it" doesn't work</h3>
     <div class="steps">
@@ -263,16 +284,21 @@ footer p{max-width:none}
       <div><b>Good teachers leave</b>And they're hard to replace.</div>
       <div><b>Years to rebuild</b>A program cut in one year can take many to bring back.</div>
     </div>
-    <p class="note">Without it: <span class="todo">what gets cut next year, and in the years after: board-approved list only</span></p>
+    <h3 style="margin-top:44px">If it doesn't pass</h3>
+    <p>The district would still have to balance its budget, through more cuts. Possible impacts:</p>
+    <div class="cuts" id="cuts"></div>
   </div>
 </section>
 
 <section id="ask" class="band">
   <div class="in">
     <h2>The ask</h2>
-    <div><div class="k">$3.9M</div><p>Added to the school budget every year. Down from $4.56 million in November, after residents spoke up.</p></div>
-    <div><div class="k">~$99</div><p>A month for the average home. <span class="todo">District to confirm</span> We know that's real money, and for some families it's genuinely hard.</p></div>
+    <div><div class="k">$3.9M</div><p>Added to the school budget every year. Nearly 15% less than November's request, after residents spoke up.</p></div>
+    <div><div class="k">$16</div><p>A month for every $100,000 of your home's assessed value. We know that's real money, and for some families it's genuinely hard.</p></div>
     <div><div class="k">Mar 9</div><p>Tuesday special election. A small turnout means every vote counts. November fell 217 votes short.</p></div>
+    <h3 style="grid-column:1/-1;margin:10px 0 0">What it costs per month, by assessed value</h3>
+    <div class="homes" id="homes"></div>
+    <p class="src">Assessed value is on your tax bill; it isn't what your home would sell for. Use the district's tax calculator at <a href="https://www.collsk12.org">collsk12.org</a>.</p>
   </div>
 </section>
 
@@ -304,8 +330,8 @@ footer p{max-width:none}
     <h2>What else is being done</h2>
     <p>This vote protects what we have now. It doesn't fix how New Jersey funds schools, and that work continues.</p>
     <div class="help">
-      <div><b>District savings</b>Shared services with Oaklyn and the Borough, joint insurance and energy pools, health plan choices, grants.</div>
-      <div><b>Borough support</b>Flexible, creative help with facilities and funding. <span class="todo">What the Borough can and can't fund</span></div>
+      <div><b>Shared services</b>Oaklyn shares the superintendent, business office, curriculum, child study team, technology and facilities. The Borough shares services too.</div>
+      <div><b>A long-term plan</b>Pushing for fairer state funding with Colls Bridge the Gap and South Jersey districts, plus a five-year budget plan with regular public updates.</div>
       <div><b>Community giving</b>The Collingswood Education Fund and donors help with extras, but can't replace operating money.</div>
       <div><b>Senior relief</b>Eligible seniors may qualify for Stay NJ and the Senior Freeze. <a href="https://www.nj.gov/treasury/taxation/">NJ Division of Taxation</a></div>
     </div>
@@ -326,7 +352,7 @@ footer p{max-width:none}
       <h2 style="margin-top:12px">We were 217 votes short. It starts with you.</h2>
       <p style="font-size:20px;font-weight:700">Vote by mail or in person. Both count the same.</p>
       <p>New Jersey requires you to be registered 21 days before an election. Check your status now.</p>
-      <p>Every number on this site comes from the <a href="https://www.collsk12.org/page/operational-referendum-nov-3-2026/" style="color:#f0a25a">district's referendum information center</a>. <span class="todo">Update link to the March page</span></p>
+      <p>Every number on this site comes from Collingswood Public Schools. For full details, the tax calculator and official FAQs, go to <a href="https://www.collsk12.org" style="color:#f0a25a;font-weight:700">collsk12.org</a>.</p>
     </div>
     <div class="ways">
       <a href="https://voter.svrs.nj.gov/registration-check">Am I registered?<span>Check your registration and address</span></a>
@@ -338,7 +364,7 @@ footer p{max-width:none}
 </section>
 
 <footer>
-  <p>Questions for the district? Email the Board at CBOEContact@collsk12.org.</p>
+  <p>Official referendum information, tax calculator and FAQs: <a href="https://www.collsk12.org">collsk12.org</a>. Questions for the district? Email the Board at CBOEContact@collsk12.org.</p>
   <p>Supported by CSAG · Not an official district publication.</p>
 </footer>
 
@@ -346,11 +372,11 @@ footer p{max-width:none}
 {
 const voters=[
  {id:'yes',tab:'I voted yes in November',big:'We were 217 votes short. It starts with you.',heard:'"I voted yes for my kids, but I\'m tired, and I\'m not sure it fixes anything."',pts:['March 9 is a small special election, so every vote carries more weight.','This vote protects what our kids have now. Fixing state funding is separate, ongoing work.','Bring one neighbor who sat out November.'],go:'#vote',gol:'How to vote'},
- {id:'skip',tab:'I didn\'t vote in November',big:'Staying home is a vote for more cuts.',heard:'"I love my kids\' school. I just don\'t trust where the money goes."',pts:['State aid cuts and health costs caused this, not overspending.','Over 65 positions and a school are already gone.','You don\'t have to trust the board. This is about the kids in classrooms right now.'],go:'#gone',gol:'See what\'s already gone'},
- {id:'nbr',tab:'No kids in school',big:'Cuts don\'t stay inside the school walls.',heard:'"They\'re not my kids. And my taxes keep going up."',pts:['Strong schools keep Haddon Ave busy and draw families here.','They help hold up home values and keep the town thriving.','About $99 a month for the average home.'],go:'#town',gol:'What schools mean for the town'},
- {id:'sen',tab:'Senior or long-time resident',big:'We know it\'s a real cost. So is what we\'d lose.',heard:'"I did my part. I\'m on a fixed income now."',pts:['About $99 a month for the average home.','You may qualify for Stay NJ or the Senior Freeze.','Strong schools protect the town you helped build.'],go:'#help',gol:'Tax relief and other help'},
- {id:'cost',tab:'I can\'t pay more in taxes',big:'We hear you. This is real money.',heard:'"I can\'t afford another increase."',pts:['For some families this is genuinely hard, and that\'s a fair reason to weigh it carefully.','Your share depends on your home\'s assessed value, not its market value. About $99 a month is the average.','You may qualify for tax relief, such as the Senior Freeze or Stay NJ.','Questions about your bill? Email the Board at CBOEContact@collsk12.org.'],go:'#help',gol:'See tax relief and other help'},
- {id:'new',tab:'New or future Panther family',big:'The schools you moved here for are the ones at risk.',heard:'Expecting, infants, toddlers, PreK.',pts:['What K–12 looks like now, beyond PreK.','What changes with the funding, and without it.','Your kids will feel cuts made today for years.'],go:'#kids',gol:'Hear from our kids'}
+ {id:'skip',tab:'I didn\'t vote in November',big:'Staying home is a vote for more cuts.',heard:'"I love my kids\' school. I just don\'t trust where the money goes."',pts:['State aid cuts and health costs caused this, not overspending.','More than 60 positions and a school are already gone.','You don\'t have to trust the board. This is about the kids in classrooms right now.'],go:'#gone',gol:'See what\'s already gone'},
+ {id:'nbr',tab:'No kids in school',big:'Cuts don\'t stay inside the school walls.',heard:'"They\'re not my kids. And my taxes keep going up."',pts:['Strong schools keep Haddon Ave busy and draw families here.','They help hold up home values and keep the town thriving.','About $71 a month for the average home.'],go:'#town',gol:'What schools mean for the town'},
+ {id:'sen',tab:'Senior or long-time resident',big:'We know it\'s a real cost. So is what we\'d lose.',heard:'"I did my part. I\'m on a fixed income now."',pts:['About $71 a month for the average home ($448,100 assessed).','You may qualify for Stay NJ or the Senior Freeze.','Strong schools protect the town you helped build.'],go:'#help',gol:'Tax relief and other help'},
+ {id:'cost',tab:'I can\'t pay more in taxes',big:'We hear you. This is real money.',heard:'"I can\'t afford another increase."',pts:['For some families this is genuinely hard, and that\'s a fair reason to weigh it carefully.','Your share depends on your home\'s assessed value, not its market value. About $16 a month per $100,000, or $71 on the average home.','You may qualify for tax relief, such as the Senior Freeze or Stay NJ.','Questions about your bill? Email the Board at CBOEContact@collsk12.org.'],go:'#help',gol:'See tax relief and other help'},
+ {id:'new',tab:'New or future Panther family',big:'The schools you moved here for are the ones at risk.',heard:'Expecting, infants, toddlers, PreK.',pts:['Universal preschool, Science of Reading literacy and support for every student.','Without it: kindergarten classes of 28–29, and another school could close.','Your kids will feel cuts made today for years.'],go:'#kids',gol:'Hear from our kids'}
 ];
 const tabs=document.getElementById('tabs'),pane=document.getElementById('pane');
 tabs.innerHTML=voters.map(v=>`<button role="tab" id="t-${v.id}" aria-selected="false">${v.tab}</button>`).join('');
@@ -366,7 +392,12 @@ let saved=null;try{saved=localStorage.getItem('colls-who')}catch(e){}
 show(saved||'yes');
 
 const fig='<svg viewBox="0 0 20 32" aria-hidden="true"><circle cx="10" cy="6" r="5"/><path d="M3 14q0-3 3-3h8q3 0 3 3v8h-3v10H6V22H3z"/></svg>';
-document.getElementById('people').innerHTML=Array(65).fill(fig).join('');
+document.getElementById('people').innerHTML=Array(60).fill(fig).join('');
+
+const cuts=[['30–35','more positions, including teachers, aides, nurses and counselors'],['28–29','kids in some kindergarten classes (limit 25). Another school could close.'],['Fewer AP','courses, electives and flexible schedules'],['Less art','music, instrumental lessons and enrichment'],['Fewer activities','sports, clubs, PAWS-TV and theater'],['Less support','counseling and mental health services']];
+document.getElementById('cuts').innerHTML=cuts.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+const homes=[['$250,000 home',39,470],['$448,100 (average)',71,850],['$800,000 home',126,1510]];
+document.getElementById('homes').innerHTML=homes.map(([l,m,y])=>`<div class="row"><span class="lab">${l}</span><span class="bar" style="width:${Math.max(30,m/126*100)}%">$${m}/mo · $${y.toLocaleString()}/yr</span></div>`).join('');
 
 const cam='<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 5h5l2-3h6l2 3h5v14H2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>';
 const kids=[
@@ -380,14 +411,14 @@ const kids=[
 document.getElementById('kidgrid').innerHTML=kids.map(([p,w])=>`<div class="kid"><div class="ph"><div>${cam}Photo needed: ${p}</div></div><blockquote><span class="todo">Quote needed from ${w}: what this program means to them</span><cite>First name, grade</cite></blockquote></div>`).join('');
 
 const faq=[
- ['"Our taxes are already way too high."','They are. For some families this is genuinely hard, and we get that. It\'s about $99 a month for the average home, and it\'s weighed against what a No would cost our kids and our town.'],
+ ['"Our taxes are already way too high."','They are. For some families this is genuinely hard, and we get that. It\'s about $71 a month for the average home, and it\'s weighed against what a No would cost our kids and our town.'],
  ['"I don\'t trust the board."','You don\'t have to. This is about the kids in classrooms right now. The budget is public, and people change; the town is ours. <a href="https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/1531/Collingswood/650dea1e-aaaa-4de7-b802-cc03b7de92cd/Collingswood-UFB-26-27.pdf?disposition=inline">See the district budget</a>'],
- ['"Cut the waste first."','After more than 65 positions and a school, the cuts aren\'t trimming waste. Kids are already feeling them. The district already shares services with Oaklyn and the Borough and buys energy, insurance and supplies through joint pools.'],
- ['"Why can\'t the Borough\'s money go to the schools?"','Fair question. The Borough already helps, but it\'s a separate budget, and much of what you see is grant or project money that can\'t pay teachers every year. <span class="todo">Add how the Borough helps</span>'],
- ['"They\'ll figure it out."','They will. That\'s what the cuts are. "Figuring it out" is how we lost 65 positions and a school.'],
- ['"There\'s nothing to stop another increase next year."','That\'s fair. This protects what we have now; it doesn\'t fix how New Jersey funds schools. That work continues. <span class="todo">Link the district\'s long-term plan</span>'],
+ ['"Cut the waste first."','After more than 60 positions and a school, the cuts aren\'t trimming waste. Kids are already feeling them. The district already shares services with Oaklyn and the Borough and buys energy, insurance and supplies through joint pools.'],
+ ['"Why can\'t the Borough\'s money go to the schools?"','Fair question. The Borough already helps, but it\'s a separate budget, and much of what you see is grant or project money that can\'t pay teachers every year. The district already shares services with the Borough to save money.'],
+ ['"They\'ll figure it out."','They will. That\'s what the cuts are. "Figuring it out" is how we lost more than 60 positions and a school.'],
+ ['"There\'s nothing to stop another increase next year."','That\'s fair. This protects what we have now; it doesn\'t fix how New Jersey funds schools. That work continues: pushing for fairer state funding with Colls Bridge the Gap, controlling costs, seeking grants and a five-year budget plan.'],
  ['"Can\'t donations cover it?"','They help with extras, but they can\'t replace day-to-day operating money. We can\'t hire teachers on donations.'],
- ['"What changed since November?"','Residents raised affordability, trust and whether this fixes anything. The request dropped from $4.56 million to $3.9 million. <span class="todo">Why it dropped, and what else changed</span>']
+ ['"What changed since November?"','Residents raised affordability, trust and whether this fixes anything. The request dropped from $4.56 million to $3.9 million, $660,822 less each year. The district now uses a lower inflation estimate in its budget projections.']
 ];
 document.getElementById('faqlist').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 }
