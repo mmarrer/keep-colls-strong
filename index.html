@@ -184,7 +184,7 @@ footer p{max-width:none}
 <div id="bar">
   <div class="when">Vote <b style="white-space:nowrap">Tuesday, March 9</b> · <a href="#vote" style="white-space:nowrap">by mail or in person</a></div>
   <nav aria-label="Sections">
-    <a href="#who">Find your info</a><a href="#calc">Your cost</a><a href="#gone">What we've lost</a><a href="#kids">Our kids</a><a href="#faq">Questions</a><a href="#vote">How to vote</a>
+    <a href="#who">Find your info</a><a href="#calc">Your cost</a><a href="#gone">What we've lost</a><a href="#faq">Questions</a><a href="#vote">How to vote</a>
   </nav>
   <a class="url" href="https://www.collsk12.org">Official info: collsk12.org</a>
 </div>
@@ -330,7 +330,8 @@ footer p{max-width:none}
   </div>
 </section>
 
-<section id="kids" class="band">
+<!-- Hidden until student photos and quotes are ready: remove "hidden" to bring back -->
+<section id="kids" class="band" hidden>
   <div class="in">
     <h2>In their words</h2>
     <p>The teachers, class sizes, sports, clubs and AP courses our kids have now. Here's what they mean to the kids who have them.</p>
@@ -404,7 +405,7 @@ const voters=[
  {id:'nbr',tab:'No kids in school',big:'Cuts don\'t stay inside the school walls.',heard:'"They\'re not my kids. And my taxes keep going up."',pts:['Strong schools keep Haddon Ave busy and draw families here.','They help hold up home values and keep the town thriving.','About $71 a month for the average home.'],go:'#town',gol:'What schools mean for the town'},
  {id:'sen',tab:'Senior or long-time resident',big:'We know it\'s a real cost. So is what we\'d lose.',heard:'"I did my part. I\'m on a fixed income now."',pts:['About $71 a month for the average home ($448,100 assessed).','You may qualify for Stay NJ or the Senior Freeze.','Strong schools protect the town you helped build.'],go:'#help',gol:'Tax relief and other help'},
  {id:'cost',tab:'I can\'t pay more in taxes',big:'We hear you. This is real money.',heard:'"I can\'t afford another increase."',pts:['For some families this is genuinely hard, and that\'s a fair reason to weigh it carefully.','Your share depends on your home\'s assessed value, not its market value. About $16 a month per $100,000, or $71 on the average home.','You may qualify for tax relief, such as the Senior Freeze or Stay NJ.','Questions about your bill? Email the Board at CBOEContact@collsk12.org.'],go:'#help',gol:'See tax relief and other help'},
- {id:'new',tab:'New or future Panther family',big:'The schools you moved here for are the ones at risk.',heard:'Expecting, infants, toddlers, PreK.',pts:['Universal preschool, Science of Reading literacy and support for every student.','Without it: kindergarten classes of 28–29, and another school could close.','Your kids will feel cuts made today for years.'],go:'#kids',gol:'Hear from our kids'}
+ {id:'new',tab:'New or future Panther family',big:'The schools you moved here for are the ones at risk.',heard:'Expecting, infants, toddlers, PreK.',pts:['Universal preschool, Science of Reading literacy and support for every student.','Without it: kindergarten classes of 28–29, and another school could close.','Your kids will feel cuts made today for years.'],go:'#gone',gol:'See what\'s already been cut'}
 ];
 const tabs=document.getElementById('tabs'),pane=document.getElementById('pane');
 tabs.innerHTML=voters.map(v=>`<button role="tab" id="t-${v.id}" aria-selected="false">${v.tab}</button>`).join('');
